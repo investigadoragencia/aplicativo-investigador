@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Investigador Pro</title>
+    <!-- Link para o arquivo de estilo CSS (o mesmo style.css para manter a consistência) -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Link para Font Awesome para os ícones, se necessário -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="login-body">
+    <div class="phone-screen login-screen">
+        <div class="status-bar">
+            <div class="time">9:30</div>
+            <div class="icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <div class="login-container">
+            <div class="app-icon login-icon">
+                <i class="fas fa-eye"></i> <!-- Ícone do app -->
+            </div>
+            <h1 class="app-name-login">Investigador Pro</h1>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" name="username" placeholder="Seu nome de usuário" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="login-button">Entrar</button>
+                <p id="errorMessage" class="error-message"></p>
+            </form>
+            <p class="register-hint">Não tem uma conta? <a href="#" id="registerLink">Cadastre-se</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const errorMessage = document.getElementById('errorMessage');
+            const registerLink = document.getElementById('registerLink');
+
+            // Usuários pre-cadastrados (no lado do cliente para este exemplo)
+            // Em um ambiente real, isso viria de um backend/banco de dados
+            const users = JSON.parse(localStorage.getItem('registeredUsers')) || [
+                { username: 'admin', password: 'password123' },
+                { username: 'joao', password: '123' },
+                { username: 'maria', password: 'senhaforte' }
+            ];
+            localStorage.setItem('registeredUsers', JSON.stringify(users)); // Salva no localStorage para persistir
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Impede o envio padrão do formulário
+
+                const usernameInput = document.getElementById('username').value;
+                const passwordInput = document.getElementById('password').value;
+
+                // Encontra o usuário na lista
+                const user = users.find(u => u.username === usernameInput && u.password === passwordInput);
+
+                if (user) {
+                    errorMessage.textContent = '';
+                    alert('Login bem-sucedido!'); // Mensagem de sucesso (opcional)
+                    // Redireciona para a página principal (index.html)
+                    window.location.href = 'index.html';
+                } else {
+                    errorMessage.textContent = 'Usuário ou senha inválidos.';
+                }
+            });
+
+            // Simples função de cadastro (apenas para este exemplo de frontend)
+            registerLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                const newUsername = prompt('Digite um novo nome de usuário:');
+                if (newUsername) {
+                    // Verifica se o usuário já existe
+                    if (users.some(u => u.username === newUsername)) {
+                        alert('Este nome de usuário já existe!');
+                        return;
+                    }
+
+                    const newPassword = prompt('Digite uma nova senha:');
+                    if (newPassword) {
+                        users.push({ username: newUsername, password: newPassword });
+                        localStorage.setItem('registeredUsers', JSON.stringify(users)); // Atualiza no localStorage
+                        alert(`Usuário "${newUsername}" cadastrado com sucesso!`);
+                        document.getElementById('username').value = newUsername; // Preenche o campo de usuário
+                        document.getElementById('password').value = ''; // Limpa a senha
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
