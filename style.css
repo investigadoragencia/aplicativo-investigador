@@ -1,4 +1,123 @@
-body {
+/* Estilos para o Corpo da Página de Login */
+.login-body {
+    background-color: #222222; /* Fundo ligeiramente diferente para a tela de login */
+}
+
+/* Container principal para a tela de login, mantendo o visual de "app" */
+.phone-screen.login-screen {
+    min-height: 600px; /* Pode ser um pouco menor para o login */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Alinha o conteúdo ao topo */
+    padding-top: 20px;
+    background-color: #1a1a1a;
+}
+
+.login-container {
+    padding: 30px;
+    width: 100%;
+    text-align: center;
+    flex-grow: 1; /* Ocupa o espaço restante */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centraliza o conteúdo do login verticalmente */
+}
+
+.app-icon.login-icon {
+    background-color: #3a3a3a;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.app-icon.login-icon i {
+    font-size: 50px; /* Ícone maior para o login */
+}
+
+.app-name-login {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.login-container h2 {
+    font-size: 24px;
+    color: #4CAF50; /* Verde para o título de login */
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    width: 80%; /* Largura dos campos de input */
+    max-width: 300px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cccccc;
+    font-size: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    font-size: 16px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.input-group input::placeholder {
+    color: #888888;
+}
+
+.login-button {
+    width: 80%;
+    max-width: 300px;
+    padding: 14px;
+    background-color: #4CAF50; /* Botão de login verde */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 15px;
+}
+
+.login-button:hover {
+    background-color: #45a049;
+}
+
+.error-message {
+    color: #ff6666; /* Mensagem de erro vermelha */
+    font-size: 14px;
+    margin-top: 15px;
+    min-height: 20px; /* Para manter o layout estável mesmo sem erro */
+}
+
+.register-hint {
+    margin-top: 30px;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.register-hint a {
+    color: #4CAF50; /* Link de cadastro verde */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.register-hint a:hover {
+    color: #5cb85c;
+}body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais moderna */
     background-color: #333333; /* Fundo mais escuro para o ambiente */
