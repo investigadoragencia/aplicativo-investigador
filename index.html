@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigador Pro</title>
+    <!-- Link para o arquivo de estilo CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Link para Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="phone-screen">
+        <div class="status-bar">
+            <div class="time">9:30</div>
+            <div class="icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <!-- Ícone de menu clicável -->
+            <a href="#" class="nav-icon"><i class="fas fa-bars"></i></a>
+            <div class="app-info">
+                <div class="app-icon">
+                    <i class="fas fa-eye"></i> <!-- Ícone central de lupa/olho -->
+                </div>
+                <div class="app-name">Investigador Pro</div>
+            </div>
+            <!-- Ícones de pesquisa e perfil clicáveis -->
+            <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
+            <a href="#" class="nav-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+
+        <div class="feature-list">
+            <!-- Live Audio Feed -->
+            <!-- Item clicável que leva para audio-feed.html -->
+            <a href="audio-feed.html" class="feature-item">
+                <div class="icon-container"><i class="fas fa-microphone"></i></div>
+                <div class="feature-details">
+                    <div class="feature-title">Live Audio Feed</div>
+                    <div class="feature-status">Tashanuk?</div>
+                </div>
+                <!-- Imagem da onda de áudio. Substitua por sua imagem real em 'images/audio-wave.png' -->
+                <img src="audio-wave.png" alt="Onda de Áudio" class="visual-element">
+            </a>
+
+            <!-- GPS Tracker -->
+            <!-- Item clicável que leva para gps-tracker.html -->
+            <a href="gps-tracker.html" class="feature-item">
+                <div class="icon-container"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="feature-details">
+                    <div class="feature-title">GPS Tracker</div>
+                    <div class="feature-status">24 satellites</div>
+                </div>
+                <!-- Imagem do mapa GPS. Substitua por sua imagem real em 'images/gps-map.png' -->
+                <img src="gps-map.png" alt="Mapa GPS" class="visual-element">
+            </a>
+
+            <!-- Camera Access (este é um toggle switch, não um link para outra página) -->
+            <div class="feature-item">
+                <div class="icon-container"><i class="fas fa-camera"></i></div>
+                <div class="feature-details">
+                    <div class="feature-title">Camera Access</div>
+                </div>
+                <div class="toggle-switch active"> <!-- 'active' para começar ligado, remova para começar desligado -->
+                    <div class="toggle-circle"></div>
+                </div>
+            </div>
+
+            <!-- File Encryptor -->
+            <!-- Item clicável que leva para file-encryptor.html -->
+            <a href="file-encryptor.html" class="feature-item">
+                <div class="icon-container"><i class="fas fa-lock"></i></div>
+                <div class="feature-details">
+                    <div class="feature-title">File Encryptor</div>
+                    <div class="feature-status">Confidential</div>
+                </div>
+                <!-- Imagem do olho. Substitua por sua imagem real em 'images/eye-preview.png' -->
+                <img src="eye-preview.png" alt="Prévia do Olho" class="visual-element">
+            </a>
+        </div>
+    </div>
+
+    <!-- Script JavaScript para o toggle switch. Pode ser no final do body ou em um arquivo .js separado -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleSwitch = document.querySelector('.toggle-switch');
+            if (toggleSwitch) {
+                toggleSwitch.addEventListener('click', () => {
+                    toggleSwitch.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
