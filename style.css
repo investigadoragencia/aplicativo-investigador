@@ -1,38 +1,67 @@
-/* Estilos para o Corpo da Página de Login */
-.login-body {
-    background-color: #222222; /* Fundo ligeiramente diferente para a tela de login */
+/* ==============================
+   RESET E CONFIGURAÇÕES GERAIS
+============================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* Container principal para a tela de login, mantendo o visual de "app" */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #333333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* ==============================
+   ESTILOS PARA A TELA DE LOGIN
+============================== */
+.login-body {
+    background-color: #222222;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .phone-screen.login-screen {
-    min-height: 600px; /* Pode ser um pouco menor para o login */
+    width: 375px;
+    min-height: 600px;
+    background-color: #1a1a1a;
+    border-radius: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start; /* Alinha o conteúdo ao topo */
     padding-top: 20px;
-    background-color: #1a1a1a;
 }
 
 .login-container {
     padding: 30px;
     width: 100%;
+    max-width: 300px;
     text-align: center;
-    flex-grow: 1; /* Ocupa o espaço restante */
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center; /* Centraliza o conteúdo do login verticalmente */
+    justify-content: center;
 }
 
 .app-icon.login-icon {
     background-color: #3a3a3a;
     padding: 15px;
     margin-bottom: 15px;
+    border-radius: 50%;
 }
 
 .app-icon.login-icon i {
-    font-size: 50px; /* Ícone maior para o login */
+    font-size: 50px;
+    color: #4CAF50;
 }
 
 .app-name-login {
@@ -43,15 +72,13 @@
 
 .login-container h2 {
     font-size: 24px;
-    color: #4CAF50; /* Verde para o título de login */
+    color: #4CAF50;
     margin-bottom: 25px;
 }
 
 .input-group {
     margin-bottom: 20px;
-    width: 80%; /* Largura dos campos de input */
-    max-width: 300px;
-    text-align: left;
+    width: 100%;
 }
 
 .input-group label {
@@ -69,7 +96,6 @@
     background-color: #2a2a2a;
     color: #ffffff;
     font-size: 16px;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
 }
 
 .input-group input::placeholder {
@@ -77,11 +103,10 @@
 }
 
 .login-button {
-    width: 80%;
-    max-width: 300px;
+    width: 100%;
     padding: 14px;
-    background-color: #4CAF50; /* Botão de login verde */
-    color: white;
+    background-color: #4CAF50;
+    color: #fff;
     border: none;
     border-radius: 8px;
     font-size: 18px;
@@ -96,10 +121,10 @@
 }
 
 .error-message {
-    color: #ff6666; /* Mensagem de erro vermelha */
+    color: #ff6666;
     font-size: 14px;
     margin-top: 15px;
-    min-height: 20px; /* Para manter o layout estável mesmo sem erro */
+    min-height: 20px;
 }
 
 .register-hint {
@@ -109,41 +134,187 @@
 }
 
 .register-hint a {
-    color: #4CAF50; /* Link de cadastro verde */
+    color: #4CAF50;
     text-decoration: none;
     font-weight: bold;
-    transition: color 0.2s ease;
 }
 
 .register-hint a:hover {
     color: #5cb85c;
-}body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais moderna */
-    background-color: #333333; /* Fundo mais escuro para o ambiente */
+}
+
+/* ==============================
+   ESTILOS PARA A TELA PRINCIPAL (INDEX.HTML)
+============================== */
+.phone-screen {
+    width: 375px;
+    min-height: 812px;
+    background-color: #121212;
+    border-radius: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Barra de Status */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.status-bar .icons i {
+    margin-left: 7px;
+}
+
+/* Barra de Navegação */
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: #121212;
+    position: relative;
+    height: 90px;
+}
+
+.nav-icon {
+    color: #ffffff;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.app-info {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 5px;
+}
+
+.app-icon {
+    background-color: #2a2a2a;
+    border-radius: 50%;
+    padding: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    box-sizing: border-box; /* Para incluir padding e border na largura/altura */
 }
 
-.phone-screen {
-    width: 375px; /* Largura típica de um iPhone X/XS/11 Pro */
-    min-height: 812px; /* Altura mínima, pode crescer se necessário */
-    background-color: #121212; /* Fundo mais escuro do aplicativo */
-    border-radius: 40px; /* Bordas arredondadas do celular */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); /* Sombra mais pronunciada */
-    overflow: hidden;
+.app-icon i {
+    color: #4CAF50;
+    font-size: 32px;
+}
+
+.app-name {
+    font-size: 18px;
+    font-weight: bold;
     color: #ffffff;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* Lista de Recursos (Cards) */
+.feature-list {
+    flex-grow: 1;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    position: relative; /* Para posicionamento de elementos filhos */
+    gap: 12px;
 }
 
-/* Estilos para o conteúdo das páginas de detalhes */
+.feature-item {
+    display: flex;
+    align-items: center;
+    background-color: #202020;
+    border-radius: 12px;
+    padding: 12px;
+    gap: 15px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease;
+}
+
+.feature-item:hover {
+    background-color: #2c2c2c;
+}
+
+.icon-container {
+    background-color: #333333;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.feature-details {
+    flex-grow: 1;
+}
+
+.feature-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.feature-status {
+    font-size: 12px;
+    color: #aaaaaa;
+    margin-top: 2px;
+}
+
+/* Elementos Visuais (Imagens) */
+.visual-element {
+    width: 80px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    width: 50px;
+    height: 28px;
+    background-color: #444444;
+    border-radius: 14px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-switch.active {
+    background-color: #4CAF50;
+}
+
+.toggle-circle {
+    width: 24px;
+    height: 24px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: all 0.3s ease;
+}
+
+.toggle-switch.active .toggle-circle {
+    left: calc(100% - 26px);
+}
+
+/* Detalhes */
 .details-content {
-    flex-grow: 1; /* Faz o conteúdo ocupar o espaço restante */
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -155,7 +326,7 @@
 .details-content h2 {
     font-size: 24px;
     margin-bottom: 15px;
-    color: #4CAF50; /* Verde para o título */
+    color: #4CAF50;
 }
 
 .details-content p {
@@ -177,166 +348,4 @@
 
 .details-content .back-button:hover {
     background-color: #45a049;
-}
-
-
-/* --- Barra de Status --- */
-.status-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 20px;
-    font-size: 13px;
-    color: #cccccc;
-}
-
-.status-bar .icons i {
-    margin-left: 7px;
-}
-
-/* --- Barra de Navegação do App --- */
-.nav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 20px;
-    background-color: #121212;
-    position: relative;
-    height: 90px; /* Altura para acomodar o ícone e nome */
-}
-
-.nav-icon { /* Estilo para os links de ícones da nav-bar */
-    color: #ffffff;
-    font-size: 24px;
-    text-decoration: none; /* Remover sublinhado padrão do link */
-    padding: 5px; /* Área clicável maior */
-}
-
-.app-info {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    top: 5px; /* Ajuste a posição vertical */
-}
-
-.app-icon {
-    background-color: #2a2a2a; /* Fundo do ícone */
-    border-radius: 50%;
-    padding: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-}
-
-.app-icon i {
-    color: #4CAF50; /* Verde vibrante para o ícone */
-    font-size: 32px;
-}
-
-.app-name {
-    font-size: 18px; /* Reduzi um pouco para caber melhor */
-    font-weight: bold;
-    color: #ffffff;
-    margin-top: 5px;
-    text-align: center;
-}
-
-/* --- Lista de Recursos (Cards) --- */
-.feature-list {
-    flex-grow: 1;
-    padding: 20px;
-    background-color: #121212;
-    display: flex;
-    flex-direction: column;
-    gap: 12px; /* Espaço entre os itens */
-}
-
-.feature-item {
-    display: flex;
-    align-items: center;
-    background-color: #202020; /* Fundo dos cards dos recursos */
-    border-radius: 12px;
-    padding: 12px;
-    gap: 15px;
-    text-decoration: none; /* Remover sublinhado padrão dos links */
-    color: inherit; /* Manter a cor do texto definida pelo pai */
-    transition: background-color 0.2s ease; /* Transição suave ao hover */
-}
-
-.feature-item:hover {
-    background-color: #2c2c2c; /* Escurecer um pouco ao passar o mouse */
-}
-
-.icon-container {
-    background-color: #333333;
-    border-radius: 50%;
-    width: 45px; /* Tamanho do círculo do ícone */
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 22px;
-    color: #ffffff;
-    flex-shrink: 0; /* Para não encolher o ícone */
-}
-
-.feature-details {
-    flex-grow: 1;
-}
-
-.feature-title {
-    font-size: 17px;
-    font-weight: 600; /* Um pouco mais encorpado */
-    color: #ffffff;
-}
-
-.feature-status {
-    font-size: 12px;
-    color: #aaaaaa; /* Cor mais suave para o status */
-    margin-top: 2px;
-}
-
-/* --- Estilo para as Imagens (Onda, Mapa, Olho) --- */
-.visual-element { /* Para as tags <img> */
-    width: 80px;
-    height: 50px;
-    border-radius: 8px;
-    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
-    flex-shrink: 0; /* Para não encolher a imagem */
-}
-
-/* --- Estilo do Toggle Switch (Camera Access) --- */
-.toggle-switch {
-    width: 50px;
-    height: 28px; /* Aumentei um pouco a altura */
-    background-color: #444444; /* Cinza escuro para desligado */
-    border-radius: 14px; /* Metade da altura para ser um oval perfeito */
-    position: relative;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    flex-shrink: 0;
-}
-
-.toggle-switch.active {
-    background-color: #4CAF50; /* Verde quando ativo */
-}
-
-.toggle-circle {
-    width: 24px; /* Tamanho do círculo */
-    height: 24px;
-    background-color: #ffffff;
-    border-radius: 50%;
-    position: absolute;
-    top: 2px; /* Centraliza verticalmente */
-    left: 2px; /* Posição inicial */
-    transition: all 0.3s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-.toggle-switch.active .toggle-circle {
-    left: calc(100% - 26px); /* Move para a direita: largura_toggle - largura_circle - padding_left_right */
 }
